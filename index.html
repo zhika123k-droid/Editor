@@ -1,0 +1,43 @@
+<body id="bd">
+<div class="ed-bar">
+  <h3>⚙️ ڕێکخستنی کڕیاری نوێ</h3>
+  <label>بەروار و کاتی ئاهەنگ:</label><input type="datetime-local" id="inDate" value="2027-07-27T19:00">
+  <label>لینکی نەخشەی هۆڵ (Google Maps):</label><input type="url" id="inMap" value="https://google.com">
+  <label>ناوی فایلی گۆرانی لە Catbox:</label><input type="text" id="inSong" value="iq6tib.mov">
+  <div class="ed-hint">👇 پەنجە بنێ بە هەر نووسینێکدا لەسەر وێنەکان و بیگۆڕە!</div>
+</div>
+<video id="ms" preload="auto" loop playsinline style="width:1px;height:1px;opacity:0;position:fixed;pointer-events:none"></video>
+<div class="w">
+  <div class="b" id="b">
+    <div class="in"><img id="i2"></div>
+    <canvas id="fw"></canvas><div id="fb"></div>
+    <div class="ev"><img id="i1"></div>
+    <div class="l1"></div><div class="l2"></div><div class="btn" id="bt"></div>
+  </div>
+  <div class="ex" id="ex">
+    <div class="pg rv"><img id="p1"><div class="tx t1" contenteditable="true">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div><div class="tx t2" contenteditable="true">خەنەبەندان</div><div class="cr"><div class="cn" id="br" contenteditable="true">شای</div><div class="cn" id="gr" contenteditable="true">نەژاد</div></div><div class="tx t3" contenteditable="true">ئامادەبووتان بۆنەکەمان جوانتر دەکات</div><div class="tx t4" contenteditable="true">ژیان بەو ساتانەوە جوانە کە لەگەڵ ئازیزانماندا بەشی دەکەین، زۆر دڵخۆش دەبین کە ئێوەش بەشێک بن لەم ڕۆژە تایبەتەمان.</div><div class="tx t5" contenteditable="true">ڕۆژژمێری ئاهەنگ</div><div class="cb" id="calBox"></div></div>
+    <div class="pg rv" style="margin-top:-6px"><img id="p2"><div class="tx t6" contenteditable="true">هاتنی منداڵ قەدەغەیە</div><div class="tx t7" contenteditable="true">تکایە بۆ پاراستنی ئارامی و جوانیی ئاهەنگەکە، منداڵەکانتان لەگەڵ خۆتان مەهێنن.</div><div class="tx t8" contenteditable="true">ناونیشان و کاتی ئاهەنگ</div><div class="tx t9" contenteditable="true">سلێمانی - هۆڵی شاهانە<br>کاتژمێر ٧:٠٠ی ئێوارە</div></div>
+    <div class="pg rv" style="margin-top:-6px"><img id="p3"><a class="mp" id="mp" href="https://google.com" target="_blank"></a><div class="cd"><div class="ci"><span class="cnm" id="cdD">00</span><span class="clb">Days</span></div><div class="ci"><span class="cnm" id="cdH">00</span><span class="clb">Hours</span></div><div class="ci"><span class="cnm" id="cdM">00</span><span class="clb">Minutes</span></div><div class="ci"><span class="cnm" id="cdS">00</span><span class="clb">Seconds</span></div></div></div>
+    <div class="pg rv" style="margin-top:-6px"><img id="p4"><input class="ri" id="rIn" type="text" placeholder="ناو یان نامەکەت بنووسە..."><button class="rb" id="rBt" type="button"></button><div class="rm" id="rMg">سوپاس، ئامادەبوونتان پشتڕاست کرایەوە!</div></div>
+  </div>
+</div>
+<button class="ed-save" id="saveBtn">📋 کۆپیکردنی کۆدی ئامادەی کڕیار</button>
+<script id="data" data-date="2027-07-27T19:00" data-song="iq6tib.mov" data-map="https://google.com">
+const $=id=>document.getElementById(id),H="https://files."+"catbox.moe/",dtEl=$("data");
+$("i1").src=H+"753zks.jpeg";$("i2").src=H+"19yyk1.jpeg";$("p1").src=H+"4ds4de.jpeg";$("p2").src=H+"mqcjb0.jpeg";$("p3").src=H+"udx9oh.jpeg";$("p4").src=H+"2bhm8x.jpeg";
+function renderCal(v){const dt=new Date(v),y=dt.getFullYear(),m=dt.getMonth(),day=dt.getDate(),box=$("calBox"),ms=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"],ds=["Su","Mo","Tu","We","Th","Fr","Sa"],fd=new Date(y,m,1).getDay(),td=new Date(y,m+1,0).getDate();box.innerHTML="";const mh=document.createElement("div");mh.className="cm";mh.textContent=ms[m]+" "+y;box.appendChild(mh);const gr=document.createElement("div");gr.className="cg";ds.forEach(d=>{const s=document.createElement("div");s.className="cdl";s.textContent=d;gr.appendChild(s)});for(let i=0;i<fd;i++)gr.appendChild(document.createElement("div"));for(let d=1;d<=td;d++){const s=document.createElement("div");s.className="cc"+(d===day?" ac":"");s.textContent=d;gr.appendChild(s)}box.appendChild(gr)}
+renderCal(dtEl.dataset.date);
+if($("inDate")){$("inDate").oninput=function(){dtEl.dataset.date=this.value;renderCal(this.value)};$("inMap").oninput=function(){dtEl.dataset.map=this.value;$("mp").href=this.value};$("inSong").oninput=function(){dtEl.dataset.song=this.value};$("saveBtn").onclick=function(){$("pgTitle").textContent=$("br").innerText.trim()+" & "+$("gr").innerText.trim();const cl=document.documentElement.cloneNode(true);cl.querySelector("#bd").className="client locked";cl.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));navigator.clipboard.writeText("<!DOCTYPE html>\n"+cl.outerHTML).then(()=>{$("saveBtn").textContent="✅ کۆپی کرا! لە GitHub دایبنێ";setTimeout(()=>$("saveBtn").textContent="📋 کۆپیکردنی کۆدی ئامادەی کڕیار",3500)})}}
+$("ms").src=H+dtEl.dataset.song;$("mp").href=dtEl.dataset.map;
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vis");io.unobserve(x.target)}}),{threshold:.01,rootMargin:"0px 0px 220px 0px"});document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+const ed=new Date(dtEl.dataset.date+":00").getTime(),p=n=>String(n).padStart(2,"0");setInterval(()=>{const d=Math.max(0,ed-Date.now());$("cdD").textContent=p(Math.floor(d/864e5));$("cdH").textContent=p(Math.floor(d/36e5%24));$("cdM").textContent=p(Math.floor(d/6e4%60));$("cdS").textContent=p(Math.floor(d/1e3%60))},1e3);
+$("rBt").onclick=()=>{if(!$("rIn").value.trim()){$("rIn").focus();return}$("rMg").style.display="block";$("rIn").disabled=true};
+const b=$("b"),cv=$("fw"),cx=cv.getContext("2d");let ok=0,pt=[],fw=0,g=0;
+function flw(){const e=document.createElement("div");e.className="pt";g++;const z=Math.random()*8+11,x=Math.random()*74+13,du=Math.random()*2+3.8,sw=(Math.random()-.5)*90,ly=(b.clientHeight||innerHeight)*(Math.random()*.18+.82),c=[["#ffe4ec","#ffb8cb"],["#ffd6e2","#ffa4bd"],["#fff","#ffd9e4"]][g%3];e.style.cssText="width:"+z+"px;height:"+(z*.82)+"px;left:"+x+"%;background:radial-gradient(circle at 30% 30%,"+c[0]+","+c[1]+")";$("fb").appendChild(e);e.animate([{transform:"translate(0,0)",opacity:0},{transform:"translate("+(sw*.4)+"px,"+(ly*.22)+"px) rotate(55deg)",opacity:.9,offset:.22},{transform:"translate("+(-sw*.35)+"px,"+(ly*.52)+"px) rotate(130deg)",opacity:.9,offset:.52},{transform:"translate("+(sw*.15)+"px,"+ly+"px) rotate(240deg)",opacity:0}],{duration:du*1e3,fill:"forwards"}).onfinish=()=>e.remove()}
+function bm(x,y){for(let i=0;i<48;i++){const a=6.28/48*i,s=Math.random()*2.4+1.1;pt.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,d:.015,c:["#ffd700","#fff3b0","#ff9eb7","#ffb703","#fff","#ff758f"][i%6],s:Math.random()*2+1.5})}}
+function lp(){if(!fw&&!pt.length)return;cx.clearRect(0,0,cv.width,cv.height);for(let i=pt.length-1;i>=0;i--){const q=pt[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.025;q.a-=q.d;if(q.a<=0)pt.splice(i,1);else{cx.globalAlpha=q.a;cx.beginPath();cx.arc(q.x,q.y,q.s,0,6.28);cx.fillStyle=q.c;cx.fill()}}requestAnimationFrame(lp)}
+function rf(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;fw=1;lp();[[.3,.35,0],[.72,.28,650],[.5,.22,1350],[.28,.45,2100]].forEach(s=>setTimeout(()=>bm(cv.width*s[0],cv.height*s[1]),s[2]));setTimeout(()=>fw=0,4500)}
+$("bt").onclick=()=>{if(ok)return;ok=1;$("ms").play().catch(()=>{});b.classList.add("op");setTimeout(()=>{b.classList.add("ed");document.body.classList.remove("locked");$("ex").classList.add("sh");setTimeout(()=>{const iv=setInterval(flw,110);setTimeout(()=>{clearInterval(iv);setTimeout(rf,2e3)},5e3)},800)},900)};
+</script>
+</body>
+</html>
